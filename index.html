@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A special invitation just for you." />
+  <title>A Special Invitation 💖</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient floating heart background -->
+  <div class="heart-bg" id="heartBg" aria-hidden="true"></div>
+
+  <!-- Canvas for celebration confetti -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <main class="invitation-container">
+    <!-- Card 1: The Invitation -->
+    <div class="card" id="inviteCard">
+      <div class="card__heart-icon">💖</div>
+      <p class="card__eyebrow">Hey there...</p>
+      <h1 class="card__title">Will you go on a date with me?</h1>
+      <p class="card__subtitle">I promise good food, great conversations, and wonderful memories.</p>
+
+      <div class="button-group">
+        <button id="yesBtn" class="btn btn--yes">Yes, I'd love to! 🌹</button>
+        <button id="noBtn" class="btn btn--no">No thanks 😢</button>
+      </div>
+    </div>
+
+    <!-- Card 2: The Celebration & Planning (Hidden initially) -->
+    <div class="card card--success" id="celebrationCard" hidden>
+      <div class="card__heart-icon card__heart-icon--pulse">🌹✨</div>
+      <h1 class="card__title font-accent">Yay! It's a date!</h1>
+      <p class="card__subtitle">I'm absolutely thrilled! Let's coordinate some details to make it perfect:</p>
+
+      <form class="plan-form" id="dateRsvpForm" novalidate>
+        <div class="form-row">
+          <label for="preferredDateOnly">Choose a Date</label>
+          <input type="date" id="preferredDateOnly" name="preferredDateOnly" required />
+        </div>
+
+        <div class="form-row">
+          <label>Choose Your Preferred Time</label>
+          <input type="hidden" id="preferredTimeOnly" name="preferredTimeOnly" required />
+          <div class="options-grid" id="timeOptionsGrid">
+            <button type="button" class="option-box option-box--time" data-value="08:00">
+              <span class="option-box__label">08:00 AM</span>
+            </button>
+            <button type="button" class="option-box option-box--time" data-value="09:00">
+              <span class="option-box__label">09:00 AM</span>
+            </button>
+            <button type="button" class="option-box option-box--time" data-value="12:00">
+              <span class="option-box__label">12:00 PM</span>
+            </button>
+            <button type="button" class="option-box option-box--time" data-value="20:00">
+              <span class="option-box__label">08:00 PM</span>
+            </button>
+            <button type="button" class="option-box option-box--time" data-value="21:00">
+              <span class="option-box__label">09:00 PM</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>What kind of food are you in the mood for?</label>
+          <input type="hidden" id="foodPreference" name="foodPreference" required />
+          <div class="options-grid" id="foodOptionsGrid">
+            <button type="button" class="option-box" data-value="italian">
+              <span class="option-box__emoji">🍝</span>
+              <span class="option-box__label">Italian / Pasta</span>
+            </button>
+            <button type="button" class="option-box" data-value="japanese">
+              <span class="option-box__emoji">🍣</span>
+              <span class="option-box__label">Japanese / Sushi</span>
+            </button>
+            <button type="button" class="option-box" data-value="cafe">
+              <span class="option-box__emoji">☕🍰</span>
+              <span class="option-box__label">Cafe & Dessert</span>
+            </button>
+            <button type="button" class="option-box" data-value="local">
+              <span class="option-box__emoji">🍜</span>
+              <span class="option-box__label">Local Delights</span>
+            </button>
+            <button type="button" class="option-box" data-value="surprise">
+              <span class="option-box__emoji">🎁</span>
+              <span class="option-box__label">Surprise Me!</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="extraNotes">Any preferences, allergies, or things to note?</label>
+          <textarea id="extraNotes" name="extraNotes" rows="2"
+            placeholder="e.g. love spicy food, allergic to peanuts, or let's do a movie!"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--submit">Confirm & Send 💌</button>
+        <p class="form-error" id="dateFormError" role="alert" hidden></p>
+      </form>
+
+      <div class="rsvp-success-message" id="dateRsvpSuccess" hidden>
+        <h3>Details Sent!</h3>
+        <p>I have saved our plan. Can't wait to see you! 🥰</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
